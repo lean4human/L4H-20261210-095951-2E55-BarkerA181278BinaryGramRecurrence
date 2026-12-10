@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $2\\times n$ matrices $M$ with entries in $\\{0,1\\}$",
+      "id": "binary-matrix-count",
+      "lean_fragment": "def a181278BinaryGramCount (n : Nat) : Nat :=\n  ((List.range (2 ^ n)).product (List.range (2 ^ n))).countP fun (p : Nat × Nat) =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the rows of $M$ are in strictly increasing lexicographic order and the rows of $MM^{\\mathsf T}\\bmod 2$ are in strictly decreasing lexicographic order.",
+      "id": "strict-row-orders",
+      "lean_fragment": "decide (And (p.1 < p.2) (2 * parity p.1 + dot > 2 * dot + parity p.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compare rows from the first column onward using $0<1$. Reduce each entry of $MM^{\\mathsf T}$ modulo $2$ before comparing its rows.",
+      "id": "gram-entry-reduction",
+      "lean_fragment": "let parity (r : Nat) := ((List.range n).filter (fun i => r.testBit i)).length % 2\n    let dot := ((List.range n).filter (fun i => p.1.testBit i && p.2.testBit i)).length % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence begins at $n=1$. The recurrence is an integer equality among counts.",
+      "id": "positive-offset",
+      "lean_fragment": "forall n : Nat, 4 <= n ->\n    a181278BinaryGramCount n + 16 * a181278BinaryGramCount (n - 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Barker’s recurrence hold for every integer $n>3$?\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  forall n : Nat, 4 <= n ->\n    a181278BinaryGramCount n + 16 * a181278BinaryGramCount (n - 3) =\n      4 * a181278BinaryGramCount (n - 1) + 4 * a181278BinaryGramCount (n - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd19974042be3553a137e87e06a8446bb01a1e3c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts the matrices directly and expresses the recurrence as a natural-number equality of sums for every n at least four. The fixed TrureTuring declaration refutes that universal statement at n = 4.",
+      "credit": "R. H. Hardin contributed the OEIS sequence on October 10, 2010. Colin Barker proposed the recurrence on March 27, 2018. TrureTuring supplied the formal counterexample.",
+      "motivation": "OEIS A181278 counts two-row binary matrices subject to opposing strict row orders before and after forming the Gram matrix modulo two. Barker conjectured that the first three counts would determine all later terms by a fixed recurrence.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $2\\times n$ matrices $M$ with entries in $\\{0,1\\}$ such that the rows of $M$ are in strictly increasing lexicographic order and the rows of $MM^{\\mathsf T}\\bmod 2$ are in strictly decreasing lexicographic order. Does Barker’s recurrence hold for every integer $n>3$?\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+      "title": "Barker’s recurrence conjecture for OEIS A181278"
+    },
+    "zh": {
+      "contribution": "Lean 直接定义矩阵计数，把递推改写成两边均为自然数之和的等式，范围仍从第四项开始。固定的 TrureTuring 声明在第四项否证这个全称命题。",
+      "credit": "R. H. Hardin 于 2010 年 10 月 10 日贡献 OEIS 数列。Colin Barker 于 2018 年 3 月 27 日提出递推猜想。形式化反例归于 TrureTuring。",
+      "motivation": "OEIS A181278 计数两行二元矩阵，要求原矩阵的两行按字典序严格递增，格拉姆矩阵逐项模二后的两行按字典序严格递减。Barker 猜想前三项可通过固定递推式确定各后续项。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $2\\times n$ 矩阵 $M$ 的个数。矩阵元素属于 $\\{0,1\\}$，$M$ 的两行按字典序严格递增，$MM^{\\mathsf T}\\bmod 2$ 的两行按字典序严格递减。Barker 的下列递推式是否对每个整数 $n>3$ 都成立？\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+      "title": "Barker 关于 OEIS A181278 的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095951-2E55-BarkerA181278BinaryGramRecurrence",
+  "review_scope": {
+    "boundary_cases": "The source begins at n = 1. The recurrence first applies at n = 4 and uses n = 3, 2, and 1 as predecessors, all within the source sequence.",
+    "correspondence": {
+      "conclusion": "The source asks whether its stated recurrence holds at every eligible index. The Lean proposition asserts the same recurrence with the final summand on the left.",
+      "correspondence": "The most significant bits encode the first coordinates. The Gram row codes compare the two reduced two-bit rows. Moving the last summand preserves the integer equality among natural counts.",
+      "definitions": "Enumerate binary row codes of width n, retaining the ordered pairs with increasing original rows and decreasing rows of the Gram matrix after reducing each entry modulo two.",
+      "hypotheses": "Entries are zero or one and both rows have positive length for every count used by the recurrence. The quantified indices satisfy n > 3, expressed by the Lean guard 4 <= n.",
+      "reviewer": "site-review-npyX78YH0sWnexJZlXVQfTLNucLxEl3jKs6BPWOMywI",
+      "scope": "This review covers Barker’s recurrence from the fourth term for the A181278 count. The generating function and empirical closed expression have separate source coordinates.",
+      "source_statement": "The frozen manuscript follows OEIS A181278. The entry heading defines the two-row count, OFFSET starts the sequence at one, and the recurrence appears in the March 27, 2018 conjecture block."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the count with finite lists and bit operations. The separately pinned TrureTuring module supplies the formal proof of the negation.",
+    "domains": "The entries and Gram residues are bits, the matrices have shape 2 by n, and the counts are natural numbers. The source equality is interpreted in the integers, while the equivalent Lean equality compares natural sums.",
+    "nonvacuity": "The recurrence guard admits n = 4 and every larger natural index. The OEIS example at n = 3 witnesses that choices of rows can satisfy both strict order conditions.",
+    "preparer": "site-publication-bd19974042be3553a137e87e06a8446bb01a1e3c",
+    "reviewer": "site-review-npyX78YH0sWnexJZlXVQfTLNucLxEl3jKs6BPWOMywI",
+    "source_sha256": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09",
+    "target_digest": "44eec1e2281eef5774a7b0700cb2a3c9cb3cad4b07c13b9ea47ceefb15024d13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A181278, FORMULA, recurrence in Colin Barker’s conjecture block dated March 27, 2018. The entry heading defines the count, OFFSET is 1,2, and EXAMPLE illustrates the row order.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin contributed the counting sequence to OEIS in 2010. Colin Barker proposed the recurrence in 2018. The OEIS term list starts 0, 3, 11, 48 at index 1, which supplies the values for the counterexample at n = 4. TrureTuring’s D5.S1.Words.Patterns.BarkerBinaryGramRecurrenceRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 verifies the counterexample from the matrix count.",
+    "revision": "bd19974042be3553a137e87e06a8446bb01a1e3c",
+    "sha256": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09"
+  },
+  "source_digest": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09",
+  "sources": {
+    "README.md": {
+      "sha256": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Count binary row pairs with increasing original rows and decreasing Gram rows modulo two.\nNatural codes compare rows lexicographically with the first coordinate as the most significant bit. -/\ndef a181278BinaryGramCount (n : Nat) : Nat :=\n  ((List.range (2 ^ n)).product (List.range (2 ^ n))).countP fun (p : Nat × Nat) =>\n    let parity (r : Nat) := ((List.range n).filter (fun i => r.testBit i)).length % 2\n    let dot := ((List.range n).filter (fun i => p.1.testBit i && p.2.testBit i)).length % 2\n    decide (And (p.1 < p.2) (2 * parity p.1 + dot > 2 * dot + parity p.2))\n\n/-- Barker’s recurrence from the fourth term, with the last summand moved to the left. -/\ndef wishpool_target_prop : Prop :=\n  forall n : Nat, 4 <= n ->\n    a181278BinaryGramCount n + 16 * a181278BinaryGramCount (n - 3) =\n      4 * a181278BinaryGramCount (n - 1) + 4 * a181278BinaryGramCount (n - 2)\n",
+    "state": "preparing",
+    "target_digest": "44eec1e2281eef5774a7b0700cb2a3c9cb3cad4b07c13b9ea47ceefb15024d13"
+  },
+  "target_id": "proposition"
+}
