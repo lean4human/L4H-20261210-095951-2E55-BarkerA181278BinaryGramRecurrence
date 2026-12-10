@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the coding represents both possible one-bit rows. The auxiliary value at n = 0 is outside the sequence indices used by the claim.",
+      "clause": "binary-matrix-count",
+      "conclusion": "The product of ranges supplies each ordered matrix once to countP, which retains exactly the matrices satisfying the row tests.",
+      "definitions": "Each number below 2^n represents exactly one fixed-width binary row, allowing leading zeroes.",
+      "dependencies": "List.range and List.product supply the finite domain, and List.countP takes its cardinality subject to the tests.",
+      "hypotheses": "The matrix has two rows and each row has n entries, with each entry in the alphabet {0,1}.",
+      "nonvacuity": "The OEIS example at n = 3 gives an admissible ordered pair, using the rows 010 and 011.",
+      "quantifiers": "For each positive n, the counting function ranges over all ordered pairs of binary rows of length n.",
+      "scope_and_credit": "The OEIS heading gives the two-row counting sequence credited to R. H. Hardin. The Lean count uses that two-row domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If two first Gram entries coincide, the second entries decide the strict comparison. Two identical Gram rows have equal codes and fail the test.",
+      "clause": "strict-row-orders",
+      "conclusion": "The two tests p.1 < p.2 and 2 * parity p.1 + dot > 2 * dot + parity p.2 encode the two required orders exactly.",
+      "definitions": "With the first column as the high bit, the row code compares lexicographically. The reduced Gram rows are (parity r, dot) and (dot, parity s).",
+      "dependencies": "The natural-number order on fixed-width binary codes induces the row order, including the two-bit codes for Gram rows.",
+      "hypotheses": "The original rows must increase and the reduced Gram rows must decrease. Equality of either pair of rows fails the corresponding strict test.",
+      "nonvacuity": "The source example has 010 < 011 and reduced Gram rows 11 > 10, exercising both strict tests.",
+      "quantifiers": "For each ordered pair in the finite domain, both strict row tests must hold for that same pair.",
+      "scope_and_credit": "The strict directions are stated in the OEIS heading and illustrated in its example. Barker’s conjecture concerns the resulting count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An even overlap or even row weight yields residue zero. An odd overlap or odd row weight yields residue one.",
+      "clause": "gram-entry-reduction",
+      "conclusion": "The two parity values give the diagonal residues and dot gives both off-diagonal residues before the two Gram rows are compared.",
+      "definitions": "A row dotted with itself counts its set bits, and either off-diagonal product counts the common set bits.",
+      "dependencies": "Nat.testBit extracts a bit. Counting set bits and common set bits with filter and length computes the dot products before reduction with % 2.",
+      "hypotheses": "Each entry of the input is a bit. Row comparison uses the order 0 < 1 and starts at the first column.",
+      "nonvacuity": "The rows 010 and 011 of the published example exhibit both residue values in their reduced Gram matrix.",
+      "quantifiers": "For every candidate pair, each of the four Gram entries is interpreted through its residue modulo two.",
+      "scope_and_credit": "The reduced matrix in the OEIS heading and example is the product of M and its transpose. The manuscript makes entrywise reduction explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 4 the predecessors are 3, 2, and 1. Indices 1, 2, and 3 supply initial terms and are outside the recurrence range.",
+      "clause": "positive-offset",
+      "conclusion": "Under the guard all three natural subtractions on indices give the intended positive predecessors, with the first applicable index equal to four.",
+      "definitions": "The terms a(n-1), a(n-2), and a(n-3) use the same matrix-count function at the three preceding positive indices.",
+      "dependencies": "The source OFFSET is 1,2, whose first component fixes the sequence start. The formal index arithmetic uses Nat.",
+      "hypotheses": "The guard 4 <= n ensures that n-3, n-2, and n-1 all lie in the source sequence domain.",
+      "nonvacuity": "Index four satisfies the guard, and the OEIS table supplies the counts at all four indices used by that instance.",
+      "quantifiers": "The sequence starts at index one. The universally quantified recurrence applies to natural indices at least four.",
+      "scope_and_credit": "The offset belongs to the OEIS sequence data. The domain restriction n > 3 belongs to Barker’s dated recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested case is n = 4, so the original conjecture includes the instance used by the fixed upstream refutation.",
+      "clause": "universal-recurrence",
+      "conclusion": "Moving 16a(n-3) to the left gives the displayed Lean equality with coefficients 4, 4, and 16. The inclusion of natural numbers into integers reflects equality of both sums.",
+      "definitions": "The source subtracts sixteen times the term at n-3 in an integer equality. Lean adds this summand to the left and compares natural counts.",
+      "dependencies": "Equivalence uses additive cancellation in the integers and faithful inclusion of natural counts. The Lean target uses the count and natural arithmetic.",
+      "hypotheses": "The only guard on the recurrence is 4 <= n. The function in every term is the two-row count with the same row comparisons.",
+      "nonvacuity": "The guard is satisfied beginning at four. The recorded counts at indices one through four give the fixed theorem its counterexample.",
+      "quantifiers": "The proposition covers every integer n > 3 in the source and every natural n with 4 <= n in Lean, which are the same positive indices.",
+      "scope_and_credit": "Colin Barker proposed the recurrence on March 27, 2018. The fixed TrureTuring theorem refutes this universal recurrence. Barker’s separately displayed generating function has its own statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5cc300a861f8e21277ed8bbfe5e578148598291080854a6555c436ef12eb0673",
+  "repository": "lean4human/L4H-20261210-095951-2E55-BarkerA181278BinaryGramRecurrence",
+  "reviewer_operation": "site-review-npyX78YH0sWnexJZlXVQfTLNucLxEl3jKs6BPWOMywI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the OEIS heading, sample row order, sequence offset, and complete dated recurrence with the guard n > 3. The Lean product of ranges accounts for every pair of binary rows and the parity tests reproduce the reduced Gram comparison. The integer recurrence and the Lean equality of natural sums are equivalent after moving the negative term, and the guard keeps all predecessor indices positive. The generating function on its own line is a separate assertion. The entry lists data for the counterexample and credits Barker’s recurrence as a conjecture. The fixed TrureTuring theorem supplies the formal refutation of the complete universal claim.",
+  "source_digest": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09",
+  "target_id": "proposition"
+}
