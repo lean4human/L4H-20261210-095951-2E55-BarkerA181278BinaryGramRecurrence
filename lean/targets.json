@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095951-2E55-BarkerA181278BinaryGramRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $2\\times n$ matrices $M$ with entries in $\\{0,1\\}$ such that the rows of $M$ are in strictly increasing lexicographic order and the rows of $MM^{\\mathsf T}\\bmod 2$ are in strictly decreasing lexicographic order. Does Barker’s recurrence hold for every integer $n>3$?\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+          "title": "Barker’s recurrence conjecture for OEIS A181278",
+          "value": "The conjecture specifies a fixed linear rule that would determine all later counts from the first three."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $2\\times n$ 矩阵 $M$ 的个数。矩阵元素属于 $\\{0,1\\}$，$M$ 的两行按字典序严格递增，$MM^{\\mathsf T}\\bmod 2$ 的两行按字典序严格递减。Barker 的下列递推式是否对每个整数 $n>3$ 都成立？\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+          "title": "Barker 关于 OEIS A181278 的递推猜想",
+          "value": "猜想给出一条固定的线性递推规则，试图由前三项计数确定此后的所有项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A181278, FORMULA, recurrence in Colin Barker’s conjecture block dated March 27, 2018. The entry heading defines the count, OFFSET is 1,2, and EXAMPLE illustrates the row order.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin contributed the counting sequence to OEIS in 2010. Colin Barker proposed the recurrence in 2018. The OEIS term list starts 0, 3, 11, 48 at index 1, which supplies the values for the counterexample at n = 4. TrureTuring’s D5.S1.Words.Patterns.BarkerBinaryGramRecurrenceRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 verifies the counterexample from the matrix count.",
+        "revision": "bd19974042be3553a137e87e06a8446bb01a1e3c",
+        "sha256": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09"
+      },
+      "state": "preparing",
+      "target_digest": "44eec1e2281eef5774a7b0700cb2a3c9cb3cad4b07c13b9ea47ceefb15024d13"
+    }
+  }
 }
