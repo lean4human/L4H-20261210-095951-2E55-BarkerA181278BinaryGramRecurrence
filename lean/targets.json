@@ -24,6 +24,30 @@
           "value": "猜想给出一条固定的线性递推规则，试图由前三项计数确定此后的所有项。"
         }
       },
+      "review": {
+        "boundary_cases": "The source begins at n = 1. The recurrence first applies at n = 4 and uses n = 3, 2, and 1 as predecessors, all within the source sequence.",
+        "correspondence": {
+          "conclusion": "The source asks whether its stated recurrence holds at every eligible index. The Lean proposition asserts the same recurrence with the final summand on the left.",
+          "correspondence": "The most significant bits encode the first coordinates. The Gram row codes compare the two reduced two-bit rows. Moving the last summand preserves the integer equality among natural counts.",
+          "definitions": "Enumerate binary row codes of width n, retaining the ordered pairs with increasing original rows and decreasing rows of the Gram matrix after reducing each entry modulo two.",
+          "hypotheses": "Entries are zero or one and both rows have positive length for every count used by the recurrence. The quantified indices satisfy n > 3, expressed by the Lean guard 4 <= n.",
+          "reviewer": "site-review-npyX78YH0sWnexJZlXVQfTLNucLxEl3jKs6BPWOMywI",
+          "scope": "This review covers Barker’s recurrence from the fourth term for the A181278 count. The generating function and empirical closed expression have separate source coordinates.",
+          "source_statement": "The frozen manuscript follows OEIS A181278. The entry heading defines the two-row count, OFFSET starts the sequence at one, and the recurrence appears in the March 27, 2018 conjecture block."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the count with finite lists and bit operations. The separately pinned TrureTuring module supplies the formal proof of the negation.",
+        "domains": "The entries and Gram residues are bits, the matrices have shape 2 by n, and the counts are natural numbers. The source equality is interpreted in the integers, while the equivalent Lean equality compares natural sums.",
+        "evidence": {
+          "audit_sha256": "f82459a66eb85a31447a9ff8973df4c2dc197787128c65a440da0f6a5a392e5c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cc300a861f8e21277ed8bbfe5e578148598291080854a6555c436ef12eb0673"
+        },
+        "nonvacuity": "The recurrence guard admits n = 4 and every larger natural index. The OEIS example at n = 3 witnesses that choices of rows can satisfy both strict order conditions.",
+        "preparer": "site-publication-bd19974042be3553a137e87e06a8446bb01a1e3c",
+        "reviewer": "site-review-npyX78YH0sWnexJZlXVQfTLNucLxEl3jKs6BPWOMywI",
+        "source_sha256": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09",
+        "target_digest": "44eec1e2281eef5774a7b0700cb2a3c9cb3cad4b07c13b9ea47ceefb15024d13"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "bd19974042be3553a137e87e06a8446bb01a1e3c",
         "sha256": "4c15df1ecf2c7efa664d87766a01bb916a82a2e5728d924c654245cd8c3ceb09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44eec1e2281eef5774a7b0700cb2a3c9cb3cad4b07c13b9ea47ceefb15024d13"
     }
   }
